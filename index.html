@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Systolic 2D Convolution Accelerator — RTL to Sky130A Silicon</title>
-  <meta name="description" content="Interactive silicon architecture showcase: 64-PE Weight-Stationary 2D Convolution Accelerator & 4-SRAM Ping-Pong Bonus taped out in Sky130A (118.8 MHz, 1.24 µJ, 0 DRC/LVS)." />
+  <title>Systolic2D — RTL to Signed-Off Sky130A Silicon</title>
+  <meta name="description" content="Interactive 3D silicon showcase & RTL assembly simulator for our 64-PE Weight-Stationary 2D Convolution Accelerator taped out in Sky130A (118.8 MHz, 1.24 µJ, 0 DRC/LVS)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/style.css" />
   <script type="importmap">
   {
@@ -19,34 +19,62 @@
   </script>
 </head>
 <body>
-  <!-- Subtle Festive Snow Canvas (Active Only in Christmas Mode) -->
+  <!-- Animated Architectural Silicon Trace Background (Always Active Behind Full Site) -->
+  <canvas id="pcbBgCanvas" aria-hidden="true"></canvas>
+  <!-- Subtle Frost Snowfall Canvas (Active Only When Snow Symbol Toggle Is On) -->
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- Sticky Architectural Navbar -->
   <header class="navbar">
     <div class="nav-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>
+        <!-- Precision Custom SVG Silicon Die & 3x3 Systolic Core Mark -->
+        <svg class="brand-svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45">
+            <line x1="12" y1="2.5" x2="12" y2="6"/><line x1="18" y1="2.5" x2="18" y2="6"/><line x1="24" y1="2.5" x2="24" y2="6"/>
+            <line x1="12" y1="30" x2="12" y2="33.5"/><line x1="18" y1="30" x2="18" y2="33.5"/><line x1="24" y1="30" x2="24" y2="33.5"/>
+            <line x1="2.5" y1="12" x2="6" y2="12"/><line x1="2.5" y1="18" x2="6" y2="18"/><line x1="2.5" y1="24" x2="6" y2="24"/>
+            <line x1="30" y1="12" x2="33.5" y2="12"/><line x1="30" y1="18" x2="33.5" y2="18"/><line x1="30" y1="24" x2="33.5" y2="24"/>
+          </g>
+          <rect x="6" y="6" width="24" height="24" rx="5.5" fill="var(--brand-bg)" stroke="var(--brand-stroke)" stroke-width="1.5"/>
+          <rect x="10.5" y="10.5" width="3.8" height="3.8" rx="1" fill="#38bdf8"/>
+          <rect x="16.1" y="10.5" width="3.8" height="3.8" rx="1" fill="#38bdf8" opacity="0.7"/>
+          <rect x="21.7" y="10.5" width="3.8" height="3.8" rx="1" fill="#94a3b8" opacity="0.5"/>
+          <rect x="10.5" y="16.1" width="3.8" height="3.8" rx="1" fill="#38bdf8" opacity="0.7"/>
+          <rect x="16.1" y="16.1" width="3.8" height="3.8" rx="1" fill="var(--accent-bright)"/>
+          <rect x="21.7" y="16.1" width="3.8" height="3.8" rx="1" fill="#38bdf8" opacity="0.7"/>
+          <rect x="10.5" y="21.7" width="3.8" height="3.8" rx="1" fill="#94a3b8" opacity="0.5"/>
+          <rect x="16.1" y="21.7" width="3.8" height="3.8" rx="1" fill="#38bdf8" opacity="0.7"/>
+          <rect x="21.7" y="21.7" width="3.8" height="3.8" rx="1" fill="var(--accent-bright)"/>
+        </svg>
+        <span class="brand-text">
           <strong>Systolic2D</strong>
-          <small>SKY130A · 130nm</small>
+          <small>SKY130A · 130NM ASIC</small>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#walkthrough">3D Film</a>
-        <a href="#lab">Interactive Lab</a>
-        <a href="#silicon3d">3D Die</a>
-        <a href="#artifacts">Layout &amp; GDS</a>
-        <a href="#ppa">PPA &amp; Signoff</a>
-        <a href="#rtl">RTL Explorer</a>
+        <a href="#walkthrough">3D Walkthrough</a>
+        <a href="#builder">Assemble Chip</a>
+        <a href="#lab">Silicon Lab</a>
+        <a href="#artifacts">Physical GDSII</a>
       </nav>
 
       <div class="nav-actions">
-        <button id="christmasToggle" class="theme-toggle" type="button" aria-pressed="false" title="Toggle Christmas Edition">
-          <span class="toggle-icon" aria-hidden="true">❄️</span>
-          <span class="toggle-label">Holiday Mode</span>
+        <!-- Minimal Pure Snowflake Icon Toggle (No Text!) -->
+        <button id="snowToggle" class="icon-toggle" type="button" aria-pressed="false" aria-label="Toggle winter snow theme" title="Toggle Winter Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+            <polyline points="9 4 12 7 15 4"/>
+            <polyline points="9 20 12 17 15 20"/>
+            <polyline points="4 9 7 12 4 15"/>
+            <polyline points="20 9 17 12 20 15"/>
+          </svg>
         </button>
+
         <a class="btn-github" href="https://github.com/The-Naggar/Systolic-2D-Convolution-Accelerator" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>GitHub</span>
@@ -57,7 +85,7 @@
 
   <main id="top">
     <!-- =================================================================== -->
-    <!-- SECTION 1: EDITORIAL HERO + 3D HARDWARE WALKTHROUGH FILM            -->
+    <!-- 01. EDITORIAL HERO + WORKING 3D HARDWARE WALKTHROUGH CINEMA         -->
     <!-- =================================================================== -->
     <section class="hero" id="walkthrough">
       <div class="container">
@@ -65,25 +93,24 @@
           <div class="hero-copy">
             <div class="eyebrow">
               <span class="status-dot"></span>
-              <span>VERILOG RTL → SIGNED-OFF SKY130A SILICON · CUFE CMPG307</span>
+              <span>RTL TO SIGNED-OFF SKY130A SILICON · CUFE CMPG307</span>
             </div>
             <h1>64-PE Weight-Stationary<br /><span class="accent-grad">2D Convolution Accelerator</span></h1>
             <p class="hero-lead">
-              A full RTL-to-GDSII systolic hardware accelerator featuring zero-stall shadow weight loading,
+              A full Verilog-to-GDSII systolic hardware core with zero-stall shadow weights,
               balanced 8-row <code>dlclkp_4</code> clock gating, automatic dual-chain split mode (<code>2 px/cycle</code>),
-              and a 4-SRAM ping-pong overlapped bonus architecture — verified 100% clean across RTL, post-PNR gate-level simulation, DRC, and LVS.
+              and a 4-SRAM ping-pong overlapped engine — closed at <strong>118.8 MHz</strong> with <strong>0 DRC/LVS errors</strong>.
             </p>
             <div class="hero-cta">
-              <a href="#lab" class="btn-primary">Launch Silicon Simulator</a>
-              <a href="#silicon3d" class="btn-secondary">Inspect 3D Sky130A Die</a>
+              <a href="#builder" class="btn-primary">Build &amp; Run the 3D Chip</a>
+              <a href="#lab" class="btn-secondary">Cycle Simulators</a>
               <a href="./assets/Systolic_Accelerator_Defense_Guide.pdf" target="_blank" class="btn-ghost">Defense Guide PDF ↗</a>
             </div>
           </div>
 
-          <!-- Editorial Metric Card Switcher -->
           <div class="hero-kpi-panel">
             <div class="kpi-switch-head">
-              <span class="mono-label">VERIFIED SIGNOFF METRICS</span>
+              <span class="mono-label">VERIFIED SIGNOFF</span>
               <div class="seg-control" role="tablist" aria-label="Architecture variant">
                 <button id="kpiBtnBase" class="seg-btn" type="button">Base 2-SRAM</button>
                 <button id="kpiBtnBonus" class="seg-btn active" type="button">Bonus 4-SRAM</button>
@@ -94,45 +121,155 @@
           </div>
         </div>
 
-        <!-- Sleek Hardware Cinema Bezel for the 3D Captioned Video -->
+        <!-- Cinema Hardware Bezel -->
         <div class="cinema-frame">
           <div class="cinema-bar">
             <div class="cinema-dots"><span></span><span></span><span></span></div>
-            <span class="cinema-title">3D ARCHITECTURE WALKTHROUGH · 1080p HARDWARE RENDER</span>
+            <span class="cinema-title">3D ARCHITECTURE WALKTHROUGH · 1080p SILENT CAPTIONED RENDER</span>
             <span class="cinema-badge" id="videoChapterBadge">01 · GPU CORE</span>
           </div>
           <div class="video-wrap">
-            <video id="showcaseVideo" controls playsinline muted preload="metadata" poster="./assets/video_poster.jpg">
+            <video id="showcaseVideo" controls playsinline muted preload="auto" poster="./assets/video_poster.jpg">
               <source src="./assets/systolic_3d_showcase.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="chapter-strip" id="chapterStrip" aria-label="Video chapters">
-            <button class="chap-btn active" data-time="0" data-name="01 · GPU CORE"><span>01</span> GPU Teardown</button>
-            <button class="chap-btn" data-time="24.9" data-name="02 · 2D FILTER"><span>02</span> 2D Filter</button>
-            <button class="chap-btn" data-time="39.9" data-name="03 · 8×8 ARRAY"><span>03</span> 8×8 Array &amp; ICG</button>
-            <button class="chap-btn" data-time="71.3" data-name="04 · SINGLE PE"><span>04</span> Inside PE(2,3)</button>
-            <button class="chap-btn" data-time="87.7" data-name="05 · OPENRAM"><span>05</span> 4-SRAM Ping-Pong</button>
-            <button class="chap-btn" data-time="104.5" data-name="06 · SKY130A DIE"><span>06</span> Sky130A Silicon</button>
+            <button class="chap-btn active" data-time="0.2" data-name="01 · GPU CORE"><span>01</span> GPU Teardown</button>
+            <button class="chap-btn" data-time="25.0" data-name="02 · 2D FILTER"><span>02</span> 2D Filter</button>
+            <button class="chap-btn" data-time="40.0" data-name="03 · 8×8 ARRAY"><span>03</span> 8×8 Array &amp; ICG</button>
+            <button class="chap-btn" data-time="71.5" data-name="04 · SINGLE PE"><span>04</span> Inside PE(2,3)</button>
+            <button class="chap-btn" data-time="87.8" data-name="05 · OPENRAM"><span>05</span> 4-SRAM Ping-Pong</button>
+            <button class="chap-btn" data-time="104.6" data-name="06 · SKY130A DIE"><span>06</span> Sky130A Silicon</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECTION 2: INTERACTIVE SILICON LAB (3 LIVE TOOLS)                   -->
+    <!-- 02. INTERACTIVE 3D RTL CHIP ASSEMBLY & EXECUTION GAME               -->
     <!-- =================================================================== -->
-    <section class="section" id="lab">
+    <section class="section" id="builder">
       <div class="container">
         <div class="sec-head">
           <div>
-            <span class="sec-kicker">01 · INTERACTIVE HARDWARE WORKBENCH</span>
-            <h2>Simulate the Architecture Cycle by Cycle</h2>
-            <p>Step through the 64-PE snaked array, inject real AXI4-Stream backpressure stalls, inspect the 4-SRAM ping-pong invariant, or paint a live 2D convolution kernel.</p>
+            <span class="sec-kicker">01 · INTERACTIVE 3D SILICON BUILDER</span>
+            <h2>Assemble Every RTL Subsystem — Then Run It on Silicon</h2>
+            <p>Snap all 7 real Verilog modules onto the bare Sky130A die in sequence (or auto-assemble), route the interconnects, then power on the chip to compute live bit-exact 2D convolution output.</p>
+          </div>
+          <div class="builder-top-actions">
+            <button id="btnAutoAssemble" class="tbtn primary" type="button">Auto-Assemble Chip</button>
+            <button id="btnResetChip" class="tbtn" type="button">Reset Die</button>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <!-- Left: Interactive 3D WebGL Silicon Die Stage -->
+          <div class="die3d-shell">
+            <div class="die3d-viewport">
+              <canvas id="die3dCanvas"></canvas>
+              <div class="die3d-hud-top">
+                <span class="die3d-pill" id="builderStatusPill">STEP 0 / 7 · CLICK MODULE 01 TO BEGIN ASSEMBLY</span>
+                <div class="die3d-controls">
+                  <button id="dieToggleDEF" class="die-ctrl-btn" type="button" title="Overlay real placed DEF standard cells">DEF Cloud</button>
+                  <button id="dieAutoSpin" class="die-ctrl-btn active" type="button">Orbit</button>
+                  <button id="dieResetCam" class="die-ctrl-btn" type="button">Reset View</button>
+                </div>
+              </div>
+              <div class="die3d-telemetry-bar">
+                <span>BLOCKS <strong id="hudBlocks">0 / 7</strong></span>
+                <span>FLIP-FLOPS <strong id="hudFFs">0</strong></span>
+                <span>SRAM <strong id="hudSram">0 KB</strong></span>
+                <span>STATE <strong id="hudState" class="st-idle">UNASSEMBLED</strong></span>
+              </div>
+            </div>
+
+            <!-- Interactive 7-Block RTL Assembly Tray -->
+            <div class="rtl-tray" id="rtlTray"></div>
+          </div>
+
+          <!-- Right: Live Silicon Execution & Real Output Console -->
+          <aside class="panel run-console">
+            <div class="panel-head">
+              <h3>Silicon Execution &amp; Output</h3>
+              <code class="tag-mono" id="runStateTag">LOCKED · 0/7</code>
+            </div>
+
+            <div class="mission-card" id="missionCard">
+              <span class="mission-step" id="missionStep">NEXT MODULE</span>
+              <strong id="missionTitle">01 · input_aligner.v</strong>
+              <p id="missionDesc">Place the 2-entry skid FIFO and 3-byte residual unpacker onto the West AXI4-Stream input edge.</p>
+            </div>
+
+            <div class="run-controls" id="runControls">
+              <div class="run-select-row">
+                <div>
+                  <label for="gamePattern">Input Image (8×8)</label>
+                  <select id="gamePattern">
+                    <option value="ring">Silicon Ring</option>
+                    <option value="cross">Circuit Cross</option>
+                    <option value="diag">Diagonal Edge</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="gameKernel">3×3 Kernel</label>
+                  <select id="gameKernel">
+                    <option value="gauss">Gaussian (M=1, s=4)</option>
+                    <option value="v_edge">Edge Detect (M=1, s=2)</option>
+                    <option value="sharp">Center Focus (M=5, s=6)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="btnRunChip" class="btn-run-chip" type="button" disabled>
+                <span class="run-dot"></span>
+                <span id="btnRunChipLabel">Assemble All 7 Modules to Power On</span>
+              </button>
+
+              <!-- Live Execution Pipeline Progress -->
+              <div class="exec-stages" id="execStages">
+                <div class="ex-step" data-stage="0"><span>1</span> AXI Input → OpenRAM</div>
+                <div class="ex-step" data-stage="1"><span>2</span> N→S Shadow Weights</div>
+                <div class="ex-step" data-stage="2"><span>3</span> 64-PE Snaked MACs</div>
+                <div class="ex-step" data-stage="3"><span>4</span> Rescale &amp; Pack Out</div>
+              </div>
+
+              <!-- Real Live Input -> Computed Output Feature Map -->
+              <div class="io-compare">
+                <div>
+                  <div class="io-label">INPUT SENSOR (8×8)</div>
+                  <div class="mini-grid-8" id="gameInGrid"></div>
+                </div>
+                <div class="io-arrow">→</div>
+                <div>
+                  <div class="io-label">CHIP OUTPUT (6×6)</div>
+                  <div class="mini-grid-6" id="gameOutGrid"></div>
+                </div>
+              </div>
+
+              <div class="run-result-box" id="runResultBox">
+                Assemble all 7 RTL blocks on the 3D die, then run the accelerator to stream real 2D convolution output pixel by pixel.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 03. LIVE SILICON WORKBENCH (3 INTERACTIVE SIMULATORS)               -->
+    <!-- =================================================================== -->
+    <section class="section section-alt" id="lab">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">02 · CYCLE-ACCURATE SILICON LAB</span>
+            <h2>Explore the Dataflow, Ping-Pong SRAM &amp; 2D Math</h2>
+            <p>Step cycle-by-cycle through the 64-PE array, trigger AXI backpressure stalls, inspect the 4-SRAM overlap invariant, or paint your own pixels.</p>
           </div>
           <div class="lab-tabs" role="tablist">
             <button class="lab-tab active" data-tab="base-sim">8×8 Systolic Array</button>
             <button class="lab-tab" data-tab="bonus-sim">4-SRAM Ping-Pong</button>
-            <button class="lab-tab" data-tab="conv-sim">Live 2D Conv Sandbox</button>
+            <button class="lab-tab" data-tab="conv-sim">2D Conv Sandbox</button>
           </div>
         </div>
 
@@ -159,22 +296,22 @@
           <div class="sim-split">
             <div class="panel">
               <div class="panel-head">
-                <h3>8×8 Snaked Weight-Stationary Grid (64 Identical PEs)</h3>
+                <h3>8×8 Snaked Weight-Stationary Grid</h3>
                 <code class="tag-mono" id="icgLabel">row_clk_en = 8'b00000000</code>
               </div>
               <div class="pe-legend">
                 <span><i class="dot-c wload"></i>Shadow Load (N→S)</span>
-                <span><i class="dot-c active"></i>Engine A / Active MAC</span>
+                <span><i class="dot-c active"></i>Engine A / Active</span>
                 <span><i class="dot-c split"></i>Engine B (Split K≤4)</span>
-                <span><i class="dot-c gated"></i>Clock-Gated (ICG OFF)</span>
-                <span><i class="dot-c stall"></i>Backpressure Frozen</span>
+                <span><i class="dot-c gated"></i>ICG Sleep</span>
+                <span><i class="dot-c stall"></i>Stalled</span>
               </div>
               <div class="pe-grid" id="peGrid"></div>
             </div>
 
             <div class="panel">
               <div class="panel-head">
-                <h3>Live Datapath &amp; Memory Telemetry</h3>
+                <h3>Live Pipeline Telemetry</h3>
                 <code class="tag-mono ok" id="enLabel">en = 1 (active)</code>
               </div>
               <div class="stage-list" id="pipeTelemetry"></div>
@@ -219,7 +356,7 @@
 
             <div class="panel">
               <div class="panel-head">
-                <h3>Overlapped Controller &amp; Elastic Skid</h3>
+                <h3>Overlapped Control &amp; Elastic Skid</h3>
                 <code class="tag-mono ok" id="bEnLabel">en = 1 (active)</code>
               </div>
               <div class="stage-list" id="bPipeTelemetry"></div>
@@ -245,14 +382,14 @@
               <button class="tbtn" id="convPresetCross">Pattern: Cross</button>
               <button class="tbtn" id="convClear">Clear</button>
             </div>
-            <div class="cycle-pill">Click or drag pixels on the left sensor · hover output cells on the right</div>
+            <div class="cycle-pill">Paint left sensor · hover right output</div>
           </div>
 
           <div class="conv-layout">
             <div class="panel">
               <div class="panel-head">
-                <h3>Camera Sensor Input (8×8 · 8-bit)</h3>
-                <code class="tag-mono">Paint to edit</code>
+                <h3>Camera Sensor Input (8×8)</h3>
+                <code class="tag-mono">Click / drag</code>
               </div>
               <div class="conv-grid-8" id="convInputGrid"></div>
             </div>
@@ -268,7 +405,7 @@
 
             <div class="panel">
               <div class="panel-head">
-                <h3>Hardware Feature Map (6×6 · 8-bit)</h3>
+                <h3>Hardware Feature Map (6×6)</h3>
                 <code class="tag-mono">Hover to inspect</code>
               </div>
               <div class="conv-grid-6" id="convOutputGrid"></div>
@@ -279,185 +416,67 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECTION 3: INTERACTIVE 3D SKY130A SILICON DIE VIEWER                -->
-    <!-- =================================================================== -->
-    <section class="section section-alt" id="silicon3d">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <span class="sec-kicker">02 · REAL SIGNED-OFF SILICON IN WEBGL</span>
-            <h2>Interactive 3D Sky130A Die Inspector</h2>
-            <p>Every glowing point below is a real standard-cell placement coordinate parsed straight from our signed-off LibreLane <code>conv_accel.def</code> files. Drag to orbit, scroll to zoom, and isolate RTL blocks.</p>
-          </div>
-          <div class="seg-control" role="tablist">
-            <button id="dieBtnBase" class="seg-btn" type="button">Base Die · 1350×1160 µm</button>
-            <button id="dieBtnBonus" class="seg-btn active" type="button">Bonus Die · 1700×1500 µm</button>
-          </div>
-        </div>
-
-        <div class="die3d-shell">
-          <div class="die3d-viewport">
-            <canvas id="die3dCanvas"></canvas>
-            <div class="die3d-hud-top">
-              <span class="die3d-pill" id="die3dStats">BONUS 4-SRAM · 4,400 sampled cells · 4 OpenRAM macros · 0 DRC/LVS</span>
-              <div class="die3d-controls">
-                <button id="dieAutoSpin" class="die-ctrl-btn active" type="button">Auto Orbit</button>
-                <button id="dieResetCam" class="die-ctrl-btn" type="button">Reset View</button>
-              </div>
-            </div>
-            <div class="die3d-hint">Drag to orbit · Scroll to zoom · Toggle RTL layers below</div>
-          </div>
-
-          <div class="die3d-layers" id="dieLayerBar">
-            <button class="layer-chip active" data-cat="0"><i style="background:#10b981"></i>u_systolic_array (64 PEs)</button>
-            <button class="layer-chip active" data-cat="1"><i style="background:#38bdf8"></i>u_pixel_serializer</button>
-            <button class="layer-chip active" data-cat="2"><i style="background:#f59e0b"></i>u_ctrl_top (FSMs)</button>
-            <button class="layer-chip active" data-cat="3"><i style="background:#a78bfa"></i>Rescalers &amp; Packer</button>
-            <button class="layer-chip active" data-cat="4"><i style="background:#fde047"></i>dlclkp_4 ICGs &amp; SRAM Glue</button>
-            <button class="layer-chip active" data-cat="5"><i style="background:#94a3b8"></i>Timing &amp; Routing Glue</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 4: PHYSICAL GDS/LAYOUT ARTIFACTS & BASE-VS-BONUS SLIDER     -->
+    <!-- 04. REAL PHYSICAL SKY130A ROUTED LAYOUTS (FROM DOCS/RENDER)         -->
     <!-- =================================================================== -->
     <section class="section" id="artifacts">
       <div class="container">
         <div class="sec-head">
           <div>
-            <span class="sec-kicker">03 · PHYSICAL IMPLEMENTATION ARTIFACTS</span>
-            <h2>Routed GDSII Layouts &amp; Floorplan Comparison</h2>
-            <p>Drag the divider to compare our submitted Base 2-SRAM die against the 4-corner Ping-Pong Bonus floorplan, or click any capture to inspect routing density up close.</p>
+            <span class="sec-kicker">03 · PHYSICAL SKY130A IMPLEMENTATION</span>
+            <h2>Real Routed GDSII &amp; Placement Density</h2>
+            <p>Drag the divider to peel away Metal1–Metal5 routing &amp; I/O pins and expose the standard-cell placement density underneath, or click any view to inspect at full resolution.</p>
+          </div>
+          <div class="signoff-strip">
+            <span><strong>0</strong> DRC</span>
+            <span><strong>0</strong> LVS / XOR</span>
+            <span><strong>0</strong> Antenna</span>
+            <span><strong>100%</strong> GLS Pass</span>
           </div>
         </div>
 
         <div class="artifacts-grid">
-          <!-- Interactive Before/After Layout Slider -->
+          <!-- True docs/render Peel Slider: Full Routed Layout vs Placement Density -->
           <div class="panel slider-card">
             <div class="panel-head">
-              <h3>Interactive Die Floorplan Diff</h3>
-              <code class="tag-mono">Drag handle ↔</code>
+              <h3>Interactive Metal-Layer Peel (Full Route ↔ Placement)</h3>
+              <code class="tag-mono">Drag slider ↔</code>
             </div>
             <div class="compare-wrap" id="compareWrap">
-              <img src="./assets/renders/bonus_die.webp" alt="Bonus 4-SRAM Routed Die" class="cmp-img" />
+              <img src="./assets/renders/placement_only.webp" alt="Sky130A Standard-Cell Placement Density" class="cmp-img" />
               <div class="cmp-overlay" id="cmpOverlay">
-                <img src="./assets/renders/base_die.webp" alt="Base 2-SRAM Routed Die" class="cmp-img" />
+                <img src="./assets/renders/layout_full.webp" alt="Sky130A Full Metal1-Metal5 Routed Layout" class="cmp-img" />
               </div>
-              <div class="cmp-label left">BASE · 2×1 KB OpenRAM (1350×1160 µm)</div>
-              <div class="cmp-label right">BONUS · 4×1 KB Corner OpenRAM (1700×1500 µm)</div>
+              <div class="cmp-label left">FULL ROUTED METAL + IO PINS</div>
+              <div class="cmp-label right">PLACEMENT DENSITY &amp; PDN STRAPS</div>
+              <div class="cmp-divider" id="cmpDivider" aria-hidden="true"></div>
               <div class="cmp-handle" id="cmpHandle" aria-hidden="true"><span>↔</span></div>
-              <input id="cmpRange" class="cmp-range" type="range" min="5" max="95" value="50" aria-label="Compare Base and Bonus routed layouts" />
+              <input id="cmpRange" class="cmp-range" type="range" min="6" max="94" value="50" aria-label="Compare full routed layout and placement density" />
             </div>
           </div>
 
-          <!-- High-Res Lightbox Gallery -->
           <div class="gallery-stack">
-            <figure class="art-card" data-full="./assets/renders/layout_full.webp" data-caption="Full Metal-1 to Metal-5 Routed Layout (1.56M µm wirelength, 0 DRC / 0 Antenna)">
-              <img src="./assets/renders/layout_full.webp" alt="Full routed layout" loading="lazy" />
+            <figure class="art-card" data-full="./assets/renders/layout_full.webp" data-caption="Full Metal1–Metal5 Routed GDSII Layout · Clean PDN Grid & Perimeter I/O Pins · 0 DRC / 0 Antenna">
+              <img src="./assets/renders/layout_full.webp" alt="Full routed GDSII layout" loading="lazy" />
               <figcaption>
                 <strong>Full Metal1–Metal5 Routed GDSII</strong>
-                <span>Click to zoom · Clean congestion &amp; PDN grid</span>
+                <span>Click to zoom · OpenRAM macros + perimeter IO ring</span>
               </figcaption>
             </figure>
-            <figure class="art-card" data-full="./assets/renders/placement_only.webp" data-caption="Standard-Cell Placement Cloud (79,969 cells · 63.9% utilization · 0 overlaps)">
-              <img src="./assets/renders/placement_only.webp" alt="Placement view" loading="lazy" />
+            <figure class="art-card" data-full="./assets/renders/placement_only.webp" data-caption="Standard-Cell Placement Heatmap · 63.9% Core Utilization · Balanced Macro Channels">
+              <img src="./assets/renders/placement_only.webp" alt="Standard-cell placement heatmap" loading="lazy" />
               <figcaption>
-                <strong>Standard-Cell Placement View</strong>
-                <span>Click to zoom · Balanced macro channels</span>
+                <strong>Standard-Cell Placement Heatmap</strong>
+                <span>Click to zoom · Zero routing hotspots or overlaps</span>
               </figcaption>
             </figure>
-            <figure class="art-card" data-full="./assets/renders/zoom_sram_gap.webp" data-caption="Macro-to-Macro Channel Close-Up (OpenRAM pin access & clock-tree buffers)">
+            <figure class="art-card" data-full="./assets/renders/zoom_sram_gap.webp" data-caption="Inter-Macro SRAM Channel Close-Up · Clock Tree Buffers, Power Straps & OpenRAM Pin Access">
               <img src="./assets/renders/zoom_sram_gap.webp" alt="SRAM macro gap close-up" loading="lazy" />
               <figcaption>
-                <strong>OpenRAM Channel &amp; Pin-Access Close-Up</strong>
-                <span>Click to zoom · Clean power straps &amp; routing</span>
+                <strong>OpenRAM Channel Close-Up</strong>
+                <span>Click to zoom · Fine metal tracks &amp; clean pin access</span>
               </figcaption>
             </figure>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 5: PPA OPTIMIZATION TRAJECTORY & SIGNOFF AUDIT              -->
-    <!-- =================================================================== -->
-    <section class="section section-alt" id="ppa">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <span class="sec-kicker">04 · MEASURED PPA &amp; VERIFICATION PROOF</span>
-            <h2>From 53.5 mW Baseline to 10.7 mW Signed-Off Silicon</h2>
-            <p>Every number is pulled directly from LibreLane 3.0.14 post-PNR reports (<code>scripts/opt_results.csv</code> &amp; <code>final*/metrics.json</code>) on Sky130A.</p>
-          </div>
-          <div class="seg-control" id="ppaMetricSwitch">
-            <button class="seg-btn active" data-metric="energy_uj">Energy (µJ)</button>
-            <button class="seg-btn" data-metric="power_total_mw">Power (mW)</button>
-            <button class="seg-btn" data-metric="time_ms">Time (ms)</button>
-            <button class="seg-btn" data-metric="area_mm2">Area (mm²)</button>
-          </div>
-        </div>
-
-        <div class="ppa-grid">
-          <div class="panel chart-panel">
-            <div class="panel-head">
-              <h3 id="ppaChartTitle">Energy Evolution Across Architecture Sweeps (µJ, lower is better)</h3>
-              <code class="tag-mono ok" id="ppaDeltaBadge">−88.0% vs OS Baseline</code>
-            </div>
-            <div id="ppaChart" class="ppa-chart"></div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Physical Signoff &amp; Flip-Flop Audit</h3>
-              <code class="tag-mono ok">0 WAIVERS</code>
-            </div>
-            <div class="signoff-pills">
-              <div class="sp-item"><strong>0</strong><span>DRC Errors</span></div>
-              <div class="sp-item"><strong>0</strong><span>LVS / XOR</span></div>
-              <div class="sp-item"><strong>0</strong><span>Antenna</span></div>
-              <div class="sp-item"><strong>100%</strong><span>GLS Pass</span></div>
-            </div>
-            <table class="audit-table">
-              <thead>
-                <tr><th>RTL Block</th><th>Base FFs</th><th>Bonus FFs</th><th>Share</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><code>u_systolic_array</code> (64×PE)</td><td>4,113</td><td>4,113</td><td>60.6%</td></tr>
-                <tr><td><code>u_pixel_serializer</code></td><td>1,184</td><td>1,183</td><td>17.4%</td></tr>
-                <tr><td><code>u_ctrl_top</code></td><td>445</td><td>504</td><td>7.4%</td></tr>
-                <tr><td><code>conv_accel</code> + <code>sram_sub</code></td><td>544</td><td>633</td><td>9.3%</td></tr>
-                <tr><td><code>aligner</code> + <code>rescaler</code> + <code>packer</code></td><td>337</td><td>350</td><td>5.2%</td></tr>
-                <tr class="total-row"><td><strong>Bulk Image/Kernel/Psum in FFs</strong></td><td><strong>0 B</strong></td><td><strong>0 B</strong></td><td><strong>0.0%</strong></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 6: INTERACTIVE RTL CODE EXPLORER                            -->
-    <!-- =================================================================== -->
-    <section class="section" id="rtl">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <span class="sec-kicker">05 · ANNOTATED VERILOG-2005 SOURCE</span>
-            <h2>Interactive RTL Code Explorer</h2>
-            <p>Browse all Base (2,779 lines) and 4-SRAM Bonus (2,303 lines) RTL modules with clickable architectural beats that highlight the exact hardware lines.</p>
-          </div>
-          <div class="seg-control">
-            <button id="rtlBtnBase" class="seg-btn active" type="button">Base RTL (2,779 L)</button>
-            <button id="rtlBtnBonus" class="seg-btn" type="button">Bonus 4-SRAM RTL (2,303 L)</button>
-          </div>
-        </div>
-
-        <div class="rtl-shell">
-          <aside class="rtl-files" id="rtlFileList"></aside>
-          <div class="rtl-code" id="rtlCodePane"></div>
-          <aside class="rtl-notes" id="rtlNotesPane"></aside>
         </div>
       </div>
     </section>
@@ -466,18 +485,18 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Systolic 2D Convolution Accelerator</strong>
-        <p>Cairo University Faculty of Engineering · CMPG307 VLSI · Sky130A · LibreLane 3.0.14</p>
+        <strong>Systolic2D · 64-PE 2D Convolution Accelerator</strong>
+        <p>Ahmed Elnaggar · Cairo University Faculty of Engineering · CMPG307 VLSI · Sky130A</p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/The-Naggar/Systolic-2D-Convolution-Accelerator" target="_blank" rel="noopener">RTL &amp; GDS Repo ↗</a>
+        <a href="https://github.com/The-Naggar/Systolic-2D-Convolution-Accelerator" target="_blank" rel="noopener">GitHub Repo ↗</a>
         <a href="./assets/Systolic_Accelerator_Defense_Guide.pdf" target="_blank">Defense Guide PDF ↗</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Zoom Lightbox Modal -->
+  <!-- Zoom Lightbox -->
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <button id="lbClose" class="lb-close" type="button" aria-label="Close">×</button>
     <img id="lbImg" src="" alt="" />
