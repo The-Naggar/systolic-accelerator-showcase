@@ -300,6 +300,7 @@ function initConvSandbox() {
     const K = KERNELS[presetSel.value];
     winTag.textContent = `Window (${selR}, ${selC})`;
 
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     // Input 8x8 Grid
     inGrid.innerHTML = '';
     for (let r = 0; r < 8; r++) {
@@ -308,9 +309,9 @@ function initConvSandbox() {
         const inWin = r >= selR && r <= selR + 2 && c >= selC && c <= selC + 2;
         const cell = document.createElement('div');
         cell.className = `px-cell${inWin ? ' in-win' : ''}`;
-        const alpha = 0.08 + (v / 255) * 0.85;
+        const alpha = (isDark ? 0.14 : 0.08) + (v / 255) * 0.84;
         cell.style.background = `rgba(2, 132, 199, ${alpha.toFixed(2)})`;
-        cell.style.color = v > 130 ? '#ffffff' : '#0f172a';
+        cell.style.color = (isDark || v > 130) ? '#ffffff' : '#0f172a';
         cell.textContent = v;
         cell.addEventListener('mousedown', () => {
           painting = true;
@@ -357,9 +358,9 @@ function initConvSandbox() {
         const out = hardwareRescale(a, K.M, K.s);
         const cell = document.createElement('div');
         cell.className = `px-cell${r === selR && c === selC ? ' out-active' : ''}`;
-        const alpha = 0.08 + (out / 255) * 0.85;
+        const alpha = (isDark ? 0.14 : 0.08) + (out / 255) * 0.84;
         cell.style.background = `rgba(5, 150, 105, ${alpha.toFixed(2)})`;
-        cell.style.color = out > 125 ? '#ffffff' : '#0f172a';
+        cell.style.color = (isDark || out > 125) ? '#ffffff' : '#0f172a';
         cell.textContent = out;
         cell.addEventListener('mouseenter', () => { selR = r; selC = c; render(); });
         cell.addEventListener('click', () => { selR = r; selC = c; render(); });
@@ -369,6 +370,7 @@ function initConvSandbox() {
   }
 
   window.addEventListener('mouseup', () => { painting = false; });
+  window.addEventListener('themechange', render);
   presetSel.addEventListener('change', render);
   document.getElementById('convPresetRing').addEventListener('click', () => { img = PATTERNS.ring.map((r) => [...r]); render(); });
   document.getElementById('convPresetDiag').addEventListener('click', () => { img = PATTERNS.diag.map((r) => [...r]); render(); });

@@ -444,8 +444,6 @@ export async function initDie3D() {
         if (idx < count) {
           const v = lastConv.out[r][c];
           d.style.background = `rgba(5, 150, 105, ${(0.12 + (v / 255) * 0.88).toFixed(2)})`;
-        } else {
-          d.style.background = '#e2e8f0';
         }
         outGridEl.appendChild(d);
       }

@@ -92,13 +92,13 @@ function initAnimatedPCBBackground() {
   function frame(now) {
     const dt = Math.min((now - prev) / 1000, 0.05);
     prev = now;
-    const isWinter = document.documentElement.getAttribute('data-theme') === 'christmas';
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
     ctx.clearRect(0, 0, W, H);
-    const traceStroke = isWinter ? 'rgba(4, 120, 87, 0.075)' : 'rgba(15, 23, 42, 0.052)';
-    const viaStroke = isWinter ? 'rgba(180, 83, 9, 0.15)' : 'rgba(2, 132, 199, 0.12)';
-    const pulseColors = isWinter
-      ? ['rgba(4, 120, 87, 0.55)', 'rgba(180, 83, 9, 0.52)', 'rgba(190, 18, 60, 0.44)']
+    const traceStroke = isDark ? 'rgba(56, 189, 248, 0.095)' : 'rgba(15, 23, 42, 0.052)';
+    const viaStroke = isDark ? 'rgba(16, 185, 129, 0.24)' : 'rgba(2, 132, 199, 0.12)';
+    const pulseColors = isDark
+      ? ['rgba(52, 211, 153, 0.72)', 'rgba(56, 189, 248, 0.68)', 'rgba(251, 191, 36, 0.58)']
       : ['rgba(5, 150, 105, 0.48)', 'rgba(2, 132, 199, 0.45)', 'rgba(217, 119, 6, 0.40)'];
 
     // Draw etched copper trace lines & micro-vias
@@ -155,7 +155,7 @@ function initAnimatedPCBBackground() {
 }
 
 // ============================================================================
-// 2. MINIMAL PURE SNOWFLAKE ICON TOGGLE + LIGHTWEIGHT SNOWFALL
+// 2. SUN (LIGHT DAY) <-> SNOWFLAKE (DARK WINTER NIGHT) TOGGLE + SNOWFALL
 // ============================================================================
 function initSnowToggle() {
   const html = document.documentElement;
@@ -165,7 +165,7 @@ function initSnowToggle() {
 
   let flakes = [];
   let rafId = null;
-  let active = false;
+  let darkSnow = false;
 
   function resize() {
     canvas.width = window.innerWidth;
@@ -173,13 +173,13 @@ function initSnowToggle() {
   }
 
   function seed() {
-    flakes = Array.from({ length: 64 }, () => ({
+    flakes = Array.from({ length: 82 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: 1.5 + Math.random() * 2.6,
-      vy: 0.45 + Math.random() * 0.9,
-      vx: (Math.random() - 0.5) * 0.4,
-      a: 0.25 + Math.random() * 0.45,
+      r: 1.2 + Math.random() * 2.6,
+      vy: 0.45 + Math.random() * 1.05,
+      vx: (Math.random() - 0.5) * 0.45,
+      a: 0.35 + Math.random() * 0.55,
       ph: Math.random() * Math.PI * 2,
     }));
   }
@@ -188,27 +188,29 @@ function initSnowToggle() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const f of flakes) {
       f.y += f.vy;
-      f.ph += 0.014;
-      f.x += f.vx + Math.sin(f.ph) * 0.32;
+      f.ph += 0.015;
+      f.x += f.vx + Math.sin(f.ph) * 0.36;
       if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
       if (f.x < -6) f.x = canvas.width + 6;
       if (f.x > canvas.width + 6) f.x = -6;
+      // Luminous crisp night-sky snowflakes (soft ice halo + white core)
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(4, 120, 87, ${(f.a * 0.36).toFixed(2)})`;
+      ctx.arc(f.x, f.y, f.r * 1.65, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(125, 211, 252, ${(f.a * 0.18).toFixed(2)})`;
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(f.x - 0.4, f.y - 0.4, f.r * 0.62, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(180, 83, 9, ${(f.a * 0.28).toFixed(2)})`;
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(241, 245, 249, ${(f.a * 0.85).toFixed(2)})`;
       ctx.fill();
     }
     rafId = requestAnimationFrame(tick);
   }
 
-  function setSnow(on) {
-    active = on;
-    html.setAttribute('data-theme', on ? 'christmas' : 'studio');
+  function setDarkSnow(on) {
+    darkSnow = on;
+    html.setAttribute('data-theme', on ? 'dark' : 'studio');
     btn.setAttribute('aria-pressed', String(on));
+    window.dispatchEvent(new CustomEvent('themechange', { detail: { dark: on } }));
     if (on) {
       resize();
       seed();
@@ -220,8 +222,8 @@ function initSnowToggle() {
     }
   }
 
-  btn.addEventListener('click', () => setSnow(!active));
-  window.addEventListener('resize', () => { if (active) resize(); });
+  btn.addEventListener('click', () => setDarkSnow(!darkSnow));
+  window.addEventListener('resize', () => { if (darkSnow) resize(); });
 }
 
 // ============================================================================
