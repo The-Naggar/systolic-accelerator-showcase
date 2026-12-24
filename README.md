@@ -10,7 +10,4 @@ Interactive web showcase and 3D RTL assembly simulator for the **64-PE Weight-St
 - **Real Routed Sky130A Physical Layouts** — interactive Metal-Route ↔ Placement-Density peel slider and full-resolution channel close-up gallery
 - **Animated Silicon Trace Background** + minimal snowflake (`❄`) winter theme toggle
 
-## Deploy
 
-- **GitHub Pages:** Preconfigured via `.github/workflows/pages.yml` (`git push -u origin main`, enable *Settings → Pages → GitHub Actions*).
-- **Vercel:** Preconfigured via `vercel.json` (zero build step, root directory `.`).
